@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surgical Distribution Ledger</title>
+<meta name="theme-color" content="#0b0f1a">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#17102b;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);--line:rgba(255,255,255,.12);--txt:#f5f7ff;--mut:#9aa7c2;--lime:#b6f09c;--green:#34d399;--orange:#fb923c;--red:#fb7185;--blue:#60a5fa;--purple:#a78bfa}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:radial-gradient(420px 420px at 92% -6%,rgba(249,168,212,.55),transparent 62%),radial-gradient(380px 380px at -12% 34%,rgba(251,191,36,.34),transparent 60%),radial-gradient(460px 460px at 105% 78%,rgba(167,139,250,.42),transparent 62%),linear-gradient(180deg,#241243,#120a24 55%,#0d0719);background-attachment:fixed;color:var(--txt);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 110px}
+header{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 18px}
+h1{font-size:28px;margin:0;letter-spacing:-.5px} .sub{color:var(--mut);font-size:13px;margin-top:3px}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#34d399,#0ea5e9);display:grid;place-items:center;font-size:24px;box-shadow:0 12px 30px rgba(14,165,233,.35);transform:perspective(300px) rotateX(8deg) rotateY(-10deg)}
+.hero{background:linear-gradient(145deg,rgba(249,168,212,.30),rgba(167,139,250,.24) 52%,rgba(251,191,36,.20));border:1px solid var(--line);border-radius:28px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);animation:rise .5s ease both}
+.hero .label{color:#d7ffe9;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.big{font-size:44px;font-weight:800;letter-spacing:-1.5px;margin:6px 0 2px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:12px}
+.stat b{display:block;font-size:17px}.stat span{color:var(--mut);font-size:11px}
+.search{margin:18px 0 12px;display:flex;gap:10px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:14px 16px;font-size:16px;outline:none}
+input:focus{border-color:var(--green)}
+.btn{border:0;border-radius:16px;padding:14px 18px;font-size:15px;font-weight:700;cursor:pointer;transition:.18s}
+.btn:active{transform:scale(.96)}
+.btn-green{background:#17102b;color:#fff;box-shadow:0 10px 24px rgba(23,16,43,.35)}
+.btn-blue{background:linear-gradient(145deg,#93c5fd,#3b82f6);color:#081a36}
+.btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn-red{background:rgba(251,113,133,.16);color:#fda4af;border:1px solid rgba(251,113,133,.4)}
+.shop{position:sticky;top:14px;border:1px solid rgba(255,255,255,.35);border-radius:34px;padding:24px;margin:0 0 18px;min-height:238px;color:#17102b;box-shadow:0 -14px 34px rgba(0,0,0,.45),0 24px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer;animation:slideUp .55s cubic-bezier(.2,.9,.25,1) both;overflow:hidden}
+.shop::after{content:'';position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.75),rgba(255,255,255,.08) 62%);pointer-events:none}
+.shop .name{font-size:27px;letter-spacing:-.5px;max-width:78%}
+.shop .meta{color:rgba(23,16,43,.72);font-weight:600}
+.shop .bakaya b{color:#17102b;font-size:30px}
+.shop .bakaya span{color:rgba(23,16,43,.7);font-weight:700}
+.shop .pill{background:rgba(255,255,255,.42);color:rgba(23,16,43,.75);font-weight:600}
+.shop .pill b{color:#17102b}
+.arrow{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:19px;font-weight:800;z-index:2;box-shadow:0 10px 22px rgba(0,0,0,.25)}
+@keyframes slideUp{from{opacity:0;transform:translateY(64px) scale(.96)}to{opacity:1;transform:none}}
+.shop:active{transform:scale(.985)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.avatar{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#08121f;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px rgba(0,0,0,.35)}
+.name{font-size:18px;font-weight:750}.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.bakaya{text-align:right}.bakaya b{font-size:21px;color:var(--orange)}.bakaya.clear b{color:var(--green)}
+.bakaya span{display:block;color:var(--mut);font-size:11px}
+.pills{display:flex;gap:8px;margin-top:14px}.pill{flex:1;background:rgba(0,0,0,.25);border-radius:13px;padding:9px 11px;font-size:12px;color:var(--mut)}.pill b{display:block;color:var(--txt);font-size:14px;margin-top:2px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 32px));display:flex;gap:8px;z-index:5;background:rgba(255,255,255,.96);padding:8px;border-radius:999px;box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.fab .btn{border-radius:999px!important}
+.fab .btn{flex:1;padding:17px;font-size:16px;border-radius:20px}
+.sheet-bg{position:fixed;inset:0;background:rgba(3,6,12,.66);backdrop-filter:blur(6px);display:none;z-index:10}
+.sheet{position:fixed;left:50%;transform:translate(-50%,105%);bottom:0;width:min(540px,100%);max-height:92vh;overflow:auto;background:#121a2b;border:1px solid var(--line);border-bottom:0;border-radius:30px 30px 0 0;padding:14px 20px calc(26px + env(safe-area-inset-bottom));z-index:11;transition:transform .32s cubic-bezier(.2,.9,.25,1)}
+.sheet.open{transform:translate(-50%,0)} .grab{width:44px;height:5px;border-radius:99px;background:#3a4763;margin:0 auto 16px}
+.sheet h2{margin:0 0 4px;font-size:23px}.sheet label{display:block;color:var(--mut);font-size:13px;font-weight:600;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entry{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.entry .t{font-weight:700}.entry .d{color:var(--mut);font-size:12px;margin-top:3px}
+.amt{font-weight:800;white-space:nowrap}.plus{color:var(--orange)}.minus{color:var(--green)}
+.icon-btn{background:var(--card2);border:1px solid var(--line);color:var(--txt);width:40px;height:40px;border-radius:14px;font-size:17px;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:44px 20px}.empty .e{font-size:44px}
+.small{font-size:12px;color:var(--mut);line-height:1.5}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:380px){.big{font-size:36px}.grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="fab" id="fab"></div>
+<div class="sheet-bg" id="bg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+const KEY='surgical-ledger-v1';
+const fmt=n=>'Rs '+(Math.round(n)||0).toLocaleString('en-PK');
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=[['#c4b5fd','#818cf8'],['#fde68a','#fb923c'],['#a7f3d0','#2dd4bf'],['#fbcfe8','#f472b6'],['#bfdbfe','#60a5fa'],['#ddd6fe','#a78bfa']];
+
+function sampleData(){
+  const d=(days)=>{const x=new Date();x.setDate(x.getDate()-days);return x.toISOString().slice(0,10)};
+  return {sample:true,shops:[
+    {id:uid(),name:'Al-Shifa Surgical Store',owner:'Haji Sahab',phone:'0300-0000001',area:'Main Bazaar',entries:[
+      {id:uid(),type:'delivery',product:'Surgical Gloves (Box)',qty:20,rate:850,amount:17000,date:d(9),note:''},
+      {id:uid(),type:'delivery',product:'Face Masks (Box)',qty:30,rate:350,amount:10500,date:d(6),note:''},
+      {id:uid(),type:'payment',amount:15000,date:d(3),note:'Cash received'}]},
+    {id:uid(),name:'City Medical & Surgical',owner:'Imran Bhai',phone:'0300-0000002',area:'Hospital Road',entries:[
+      {id:uid(),type:'delivery',product:'IV Cannula 22G',qty:100,rate:95,amount:9500,date:d(7),note:''},
+      {id:uid(),type:'delivery',product:'Cotton Roll (Pack)',qty:15,rate:420,amount:6300,date:d(4),note:''},
+      {id:uid(),type:'payment',amount:15800,date:d(2),note:'Full payment'}]},
+    {id:uid(),name:'Noor Pharmacy',owner:'Noor Ahmad',phone:'0300-0000003',area:'Station Chowk',entries:[
+      {id:uid(),type:'delivery',product:'Syringe 5ml (Box)',qty:25,rate:640,amount:16000,date:d(5),note:''},
+      {id:uid(),type:'payment',amount:6000,date:d(1),note:'Cash'}]}
+  ]};
+}
+let DB;
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!Array.isArray(DB.shops)){DB=sampleData();save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
+let view={screen:'home',shopId:null,query:''};
+
+const totals=s=>{let diya=0,mila=0;for(const e of s.entries){if(e.type==='delivery')diya+=+e.amount||0;else mila+=+e.amount||0}return{diya,mila,bakaya:diya-mila}};
+const shop=id=>DB.shops.find(s=>s.id===id);
+
+function render(){
+  view.screen==='home'?renderHome():renderShop();
+  window.scrollTo(0,0);
+}
+function renderHome(){
+  const all=DB.shops.map(totals);
+  const bakaya=all.reduce((a,t)=>a+t.bakaya,0), mila=all.reduce((a,t)=>a+t.mila,0), diya=all.reduce((a,t)=>a+t.diya,0);
+  const q=view.query.trim().toLowerCase();
+  const list=DB.shops.filter(s=>!q||(s.name+' '+s.owner+' '+s.area).toLowerCase().includes(q))
+    .sort((a,b)=>totals(b).bakaya-totals(a).bakaya);
+  document.getElementById('app').innerHTML=`
+  <header><div><h1 style="font-size:34px">Total Outstanding<br>Balance</h1><div class="sub">Surgical Distribution Ledger</div></div><div class="logo">✚</div></header>
+  <section class="hero"><div class="label">Total Outstanding</div><div class="big">${fmt(bakaya)}</div>
+    <div class="small" style="color:#dbeafe">${DB.shops.length} shops &bull; all accounts in one place</div>
+    <div class="grid">
+      <div class="stat"><span>Goods Delivered</span><b>${fmt(diya)}</b></div>
+      <div class="stat"><span>Payment Received</span><b>${fmt(mila)}</b></div>
+      <div class="stat"><span>Shops</span><b>${DB.shops.length}</b></div>
+    </div></section>
+  <div class="search"><input id="q" placeholder="🔍  Search shops..." value="${esc(view.query)}" oninput="view.query=this.value;renderHome();const i=document.getElementById('q');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>
+  ${list.length?list.map((s,i)=>{const t=totals(s);return `
+    <article class="shop" style="animation-delay:${i*70}ms;background:linear-gradient(145deg,${COLORS[i%COLORS.length][0]},${COLORS[i%COLORS.length][1]})" onclick="openShop('${s.id}')"><div class="arrow">↗</div>
+      <div class="row"><div class="row" style="justify-content:flex-start">
+        <div class="avatar" style="background:rgba(255,255,255,.75)">${esc(s.name.trim()[0]||'S').toUpperCase()}</div>
+        <div><div class="name">${esc(s.name)}</div><div class="meta">${esc(s.owner||'')} ${s.area?'&bull; '+esc(s.area):''}</div></div></div>
+        <div class="bakaya ${t.bakaya<=0?'clear':''}"><b>${fmt(t.bakaya)}</b><span>${t.bakaya<=0?'Clear ✓':'Outstanding'}</span></div></div>
+      <div class="pills"><div class="pill">Goods Delivered<b>${fmt(t.diya)}</b></div><div class="pill">Payment Received<b>${fmt(t.mila)}</b></div></div>
+    </article>`}).join('')
+  :`<div class="empty"><div class="e">🏪</div><p>No shops found.<br>Add your first shop with the button below.</p></div>`}
+  ${DB.sample?`<p class="small" style="text-align:center;margin-top:18px">These 3 sample shops are for preview only.<br><button class="btn btn-ghost" style="margin-top:10px" onclick="clearSample()">Clear Sample Data</button></p>`:''}
+  <p class="small" style="text-align:center;margin-top:22px">Data isi mobile/browser mein save hota hai.<br>Browser data clear karne se hisaab bhi clear ho jayega.</p>`;
+  document.getElementById('fab').innerHTML=`<button class="btn btn-green" onclick="shopForm()">＋ Create a Shop</button>`;
+}
+function openShop(id){view={screen:'shop',shopId:id,query:view.query};render()}
+function goHome(){view.screen='home';render()}
+function renderShop(){
+  const s=shop(view.shopId); if(!s)return goHome();
+  const t=totals(s);
+  const entries=[...s.entries].sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('app').innerHTML=`
+  <header><button class="icon-btn" onclick="goHome()">‹</button>
+    <div style="flex:1"><h1 style="font-size:22px">${esc(s.name)}</h1><div class="sub">${esc(s.owner||'')} ${s.phone?'&bull; '+esc(s.phone):''} ${s.area?'&bull; '+esc(s.area):''}</div></div>
+    <button class="icon-btn" onclick="shopForm('${s.id}')">✎</button></header>
+  <section class="hero"><div class="label">${t.bakaya>0?'Outstanding Balance':'Balance Clear ✓'}</div>
+    <div class="big">${fmt(t.bakaya)}</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><span>Total Goods Delivered</span><b>${fmt(t.diya)}</b></div>
+      <div class="stat"><span>Total Payment Received</span><b>${fmt(t.mila)}</b></div>
+    </div></section>
+  <div class="actions">
+    <button class="btn btn-blue" onclick="deliveryForm()">📦 Goods Delivered</button>
+    <button class="btn btn-green" onclick="paymentForm()">💵 Payment Received</button>
+  </div>
+  <h3 style="margin:20px 2px 4px">Full History</h3>
+  ${entries.length?entries.map(e=>`
+    <div class="entry"><div><div class="t">${e.type==='delivery'?'📦 '+esc(e.product):'💵 Payment Received'}</div>
+      <div class="d">${e.date}${e.type==='delivery'?` &bull; ${e.qty} × ${fmt(e.rate)}`:''}${e.note?' &bull; '+esc(e.note):''}</div></div>
+      <div style="text-align:right"><div class="amt ${e.type==='delivery'?'plus':'minus'}">${e.type==='delivery'?'+':'−'} ${fmt(e.amount)}</div>
+      <button class="icon-btn" style="width:30px;height:30px;font-size:13px;margin-top:6px" onclick="delEntry('${e.id}')">🗑</button></div></div>`).join('')
+  :'<div class="empty"><div class="e">🧾</div><p>Abhi koi entry nahi hai.</p></div>'}
+  <button class="btn btn-red" style="width:100%;margin-top:24px" onclick="delShop()">Delete This Shop</button>`;
+  document.getElementById('fab').innerHTML=`
+    <button class="btn btn-blue" onclick="deliveryForm()">📦 Goods Delivered</button>
+    <button class="btn btn-green" onclick="paymentForm()">💵 Payment Received</button>`;
+}
+
+/* Sheets / forms */
+function openSheet(html){const sh=document.getElementById('sheet');sh.innerHTML='<div class="grab"></div>'+html;
+  document.getElementById('bg').style.display='block';requestAnimationFrame(()=>sh.classList.add('open'))}
+function closeSheet(){document.getElementById('sheet').classList.remove('open');
+  setTimeout(()=>document.getElementById('bg').style.display='none',300)}
+const val=id=>document.getElementById(id).value.trim();
+
+function shopForm(id){
+  const s=id?shop(id):{name:'',owner:'',phone:'',area:''};
+  openSheet(`<h2>${id?'Edit Shop':'New Shop'}</h2><div class="sub">A separate account for this shop</div>
+    <label>Shop Name *</label><input id="f-name" value="${esc(s.name)}" placeholder="e.g. Al-Shifa Surgical">
+    <label>Owner Name</label><input id="f-owner" value="${esc(s.owner)}" placeholder="Owner name">
+    <div class="two"><div><label>Phone</label><input id="f-phone" inputmode="tel" value="${esc(s.phone)}" placeholder="0300-..."></div>
+    <div><label>Area / Address</label><input id="f-area" value="${esc(s.area)}" placeholder="Bazaar / Road"></div></div>
+    <button class="btn btn-green" style="width:100%;margin-top:22px;padding:16px" onclick="saveShop('${id||''}')">Create Shop</button>`);
+}
+function saveShop(id){
+  const name=val('f-name'); if(!name)return alert('Shop name is required');
+  if(id){Object.assign(shop(id),{name,owner:val('f-owner'),phone:val('f-phone'),area:val('f-area')})}
+  else{const s={id:uid(),name,owner:val('f-owner'),phone:val('f-phone'),area:val('f-area'),entries:[]};DB.shops.push(s);view.shopId=s.id;view.screen='shop'}
+  DB.sample=DB.sample&&DB.shops.length<=3; save();closeSheet();render();
+}
+function deliveryForm(){
+  openSheet(`<h2>📦 Goods Delivered</h2><div class="sub">${esc(shop(view.shopId).name)}</div>
+    <label>Product Name *</label><input id="f-product" placeholder="e.g. Surgical Gloves (Box)">
+    <div class="two"><div><label>Quantity</label><input id="f-qty" type="number" inputmode="decimal" value="1" oninput="calc()"></div>
+    <div><label>Rate (Rs)</label><input id="f-rate" type="number" inputmode="decimal" placeholder="0" oninput="calc()"></div></div>
+    <label>Total Amount (Rs)</label><input id="f-amount" type="number" inputmode="decimal" placeholder="0">
+    <label>Date</label><input id="f-date" type="date" value="${today()}">
+    <label>Note (optional)</label><input id="f-note" placeholder="">
+    <button class="btn btn-blue" style="width:100%;margin-top:22px;padding:16px" onclick="saveDelivery()">Save</button>`);
+}
+function calc(){const q=+val('f-qty')||0,r=+val('f-rate')||0;if(q&&r)document.getElementById('f-amount').value=q*r}
+function saveDelivery(){
+  const product=val('f-product'),amount=+val('f-amount');
+  if(!product||!amount)return alert('Product and amount are required');
+  shop(view.shopId).entries.push({id:uid(),type:'delivery',product,qty:+val('f-qty')||1,rate:+val('f-rate')||amount,amount,date:val('f-date')||today(),note:val('f-note')});
+  save();closeSheet();render();
+}
+function paymentForm(){
+  const t=totals(shop(view.shopId));
+  openSheet(`<h2>💵 Payment Received</h2><div class="sub">${esc(shop(view.shopId).name)} &bull; Outstanding: ${fmt(t.bakaya)}</div>
+    <label>Amount (Rs) *</label><input id="f-amount" type="number" inputmode="decimal" placeholder="0">
+    <label>Date</label><input id="f-date" type="date" value="${today()}">
+    <label>Note</label><input id="f-note" placeholder="Cash / Bank / JazzCash">
+    <button class="btn btn-green" style="width:100%;margin-top:22px;padding:16px" onclick="savePayment()">Save</button>`);
+}
+function savePayment(){
+  const amount=+val('f-amount'); if(!amount)return alert('Amount is required');
+  shop(view.shopId).entries.push({id:uid(),type:'payment',amount,date:val('f-date')||today(),note:val('f-note')});
+  save();closeSheet();render();
+}
+function delEntry(id){if(!confirm('Delete this entry?'))return;
+  const s=shop(view.shopId);s.entries=s.entries.filter(e=>e.id!==id);save();render()}
+function delShop(){if(!confirm('This shop and its full account will be deleted. Are you sure?'))return;
+  DB.shops=DB.shops.filter(s=>s.id!==view.shopId);save();goHome()}
+function clearSample(){if(!confirm('Clear sample shops and start your real accounts?'))return;
+  DB={sample:false,shops:[]};save();render()}
+render();
+</script>
+</body>
+</html>
