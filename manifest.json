@@ -1,0 +1,26 @@
+{
+  "background_color": "#17102b",
+  "description": "Shop ledger for surgical product distribution: goods delivered, payments received, outstanding balance.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "name": "Surgical Ledger",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Surgical Ledger",
+  "start_url": "./index.html",
+  "theme_color": "#17102b"
+}
