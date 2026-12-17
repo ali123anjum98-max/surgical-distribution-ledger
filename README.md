@@ -10,7 +10,7 @@ Paper copy/register ki jagah: har shop ka alag khata.
 - Per shop: total diya, total mila, bakaya, full history
 - Dashboard: total bakaya, total diya/mila, shops list, search
 - Add / edit / delete shop, delete entry
-- 3 sample shops (ek button se clear)
+- Empty start, no sample data
 
 ## Data
 Data browser ke `localStorage` mein save hota hai — usi mobile/browser mein rehta hai.

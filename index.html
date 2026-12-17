@@ -85,25 +85,18 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COLORS=[['#c4b5fd','#818cf8'],['#fde68a','#fb923c'],['#a7f3d0','#2dd4bf'],['#fbcfe8','#f472b6'],['#bfdbfe','#60a5fa'],['#ddd6fe','#a78bfa']];
 
-function sampleData(){
-  const d=(days)=>{const x=new Date();x.setDate(x.getDate()-days);return x.toISOString().slice(0,10)};
-  return {sample:true,shops:[
-    {id:uid(),name:'Al-Shifa Surgical Store',owner:'Haji Sahab',phone:'0300-0000001',area:'Main Bazaar',entries:[
-      {id:uid(),type:'delivery',product:'Surgical Gloves (Box)',qty:20,rate:850,amount:17000,date:d(9),note:''},
-      {id:uid(),type:'delivery',product:'Face Masks (Box)',qty:30,rate:350,amount:10500,date:d(6),note:''},
-      {id:uid(),type:'payment',amount:15000,date:d(3),note:'Cash received'}]},
-    {id:uid(),name:'City Medical & Surgical',owner:'Imran Bhai',phone:'0300-0000002',area:'Hospital Road',entries:[
-      {id:uid(),type:'delivery',product:'IV Cannula 22G',qty:100,rate:95,amount:9500,date:d(7),note:''},
-      {id:uid(),type:'delivery',product:'Cotton Roll (Pack)',qty:15,rate:420,amount:6300,date:d(4),note:''},
-      {id:uid(),type:'payment',amount:15800,date:d(2),note:'Full payment'}]},
-    {id:uid(),name:'Noor Pharmacy',owner:'Noor Ahmad',phone:'0300-0000003',area:'Station Chowk',entries:[
-      {id:uid(),type:'delivery',product:'Syringe 5ml (Box)',qty:25,rate:640,amount:16000,date:d(5),note:''},
-      {id:uid(),type:'payment',amount:6000,date:d(1),note:'Cash'}]}
-  ]};
-}
 let DB;
 try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!DB||!Array.isArray(DB.shops)){DB=sampleData();save()}
+if(!DB||!Array.isArray(DB.shops)){DB={shops:[]}}
+// One-time cleanup: remove only the old demo shops, keep real user shops.
+if(!DB.cleanedSampleV2){
+  const demoNames=new Set(['Al-Shifa Surgical Store','Noor Pharmacy','City Medical & Surgical']);
+  const demoPhones=new Set(['0300-0000001','0300-0000002','0300-0000003']);
+  DB.shops=DB.shops.filter(s=>!(demoNames.has(s.name)&&demoPhones.has(s.phone||'')));
+  delete DB.sample;
+  DB.cleanedSampleV2=true;
+}
+save();
 function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
 let view={screen:'home',shopId:null,query:''};
 
@@ -138,8 +131,7 @@ function renderHome(){
         <div class="bakaya ${t.bakaya<=0?'clear':''}"><b>${fmt(t.bakaya)}</b><span>${t.bakaya<=0?'Clear ✓':'Outstanding'}</span></div></div>
       <div class="pills"><div class="pill">Goods Delivered<b>${fmt(t.diya)}</b></div><div class="pill">Payment Received<b>${fmt(t.mila)}</b></div></div>
     </article>`}).join('')
-  :`<div class="empty"><div class="e">🏪</div><p>No shops found.<br>Add your first shop with the button below.</p></div>`}
-  ${DB.sample?`<p class="small" style="text-align:center;margin-top:18px">These 3 sample shops are for preview only.<br><button class="btn btn-ghost" style="margin-top:10px" onclick="clearSample()">Clear Sample Data</button></p>`:''}
+  :`<div class="empty"><div class="e">🏪</div><p>No shops yet.<br>Tap Create a Shop to add your first shop.</p></div>`}
   <p class="small" style="text-align:center;margin-top:22px">Data isi mobile/browser mein save hota hai.<br>Browser data clear karne se hisaab bhi clear ho jayega.</p>`;
   document.getElementById('fab').innerHTML=`<button class="btn btn-green" onclick="shopForm()">＋ Create a Shop</button>`;
 }
@@ -186,7 +178,7 @@ const val=id=>document.getElementById(id).value.trim();
 function shopForm(id){
   const s=id?shop(id):{name:'',owner:'',phone:'',area:''};
   openSheet(`<h2>${id?'Edit Shop':'New Shop'}</h2><div class="sub">A separate account for this shop</div>
-    <label>Shop Name *</label><input id="f-name" value="${esc(s.name)}" placeholder="e.g. Al-Shifa Surgical">
+    <label>Shop Name *</label><input id="f-name" value="${esc(s.name)}" placeholder="e.g. Abbas Medical Store">
     <label>Owner Name</label><input id="f-owner" value="${esc(s.owner)}" placeholder="Owner name">
     <div class="two"><div><label>Phone</label><input id="f-phone" inputmode="tel" value="${esc(s.phone)}" placeholder="0300-..."></div>
     <div><label>Area / Address</label><input id="f-area" value="${esc(s.area)}" placeholder="Bazaar / Road"></div></div>
@@ -196,7 +188,7 @@ function saveShop(id){
   const name=val('f-name'); if(!name)return alert('Shop name is required');
   if(id){Object.assign(shop(id),{name,owner:val('f-owner'),phone:val('f-phone'),area:val('f-area')})}
   else{const s={id:uid(),name,owner:val('f-owner'),phone:val('f-phone'),area:val('f-area'),entries:[]};DB.shops.push(s);view.shopId=s.id;view.screen='shop'}
-  DB.sample=DB.sample&&DB.shops.length<=3; save();closeSheet();render();
+  save();closeSheet();render();
 }
 function deliveryForm(){
   openSheet(`<h2>📦 Goods Delivered</h2><div class="sub">${esc(shop(view.shopId).name)}</div>
@@ -232,8 +224,6 @@ function delEntry(id){if(!confirm('Delete this entry?'))return;
   const s=shop(view.shopId);s.entries=s.entries.filter(e=>e.id!==id);save();render()}
 function delShop(){if(!confirm('This shop and its full account will be deleted. Are you sure?'))return;
   DB.shops=DB.shops.filter(s=>s.id!==view.shopId);save();goHome()}
-function clearSample(){if(!confirm('Clear sample shops and start your real accounts?'))return;
-  DB={sample:false,shops:[]};save();render()}
 render();
 </script>
 <script>
